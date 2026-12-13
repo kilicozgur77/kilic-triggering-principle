@@ -1,0 +1,197 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[turkish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=1.7cm}
+
+\newtheorem{definition}{Tanım}
+\newtheorem{proposition}{Önerme}
+\newtheorem{theorem}{Teorem}
+\newtheorem{remark}{Not}
+
+\title{\textbf{Kılıç Tetiklenme İlkesi (The Kılıç Triggering Principle):\\Çift Yarık Deneyinde Fiziksel Alma--Verme, Zamansız Dolanıklık ve Dalganın Madde Benzeri Kayda Dönüşümü}}
+\author{Özgür Kılıç \\ \small Endüstri Mühendisi}
+\date{13 Aralık 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bu makale, çift yarık deneyinde ölçüm ve gözlemin rolünü; kuantum taşıyıcı değiş-tokuşu, görsel algının biyofiziği, Kraus ölçüm kanalı ve Page--Wootters zamansız kuantum mekaniği çerçevesinde biçimsel bir model olarak sunmaktadır. Temel tez, gözlemin pasif bir bilgi edinimi değil, enerji ($E = h\nu$), momentum ($p = h/\lambda$) ve elektronik durum dönüşümüne dayanan yerel bir fiziksel alma--verme ve makroskopik kayıt süreci olduğudur. Tek bir $\lambda = 500.0\text{ nm}$ foton ($2.480\text{ eV}$), serbest bir elektronda $1454.78\text{ m/s}$ geri tepme hızına yol açarken insan retinasında 11-\textit{cis} retinal izomerleşmesi yoluyla $T = 310\text{ K}$ termal enerjisinin ($26.71\text{ meV}$) $92.82$ katı ve Landauer $1$-bit sınırının ($18.52\text{ meV}$) $133.92$ katı enerji aktarır; bu bakımdan insan gözü ile elektronik dedektör arasında ilkesel bir fark yoktur. Etkileşim, sistem üzerinde tamlık koşulunu sağlayan $\hat{M}_1(\gamma), \hat{M}_2(\gamma)$ Kraus tetiklenme operatörleriyle modellenir ve yerel marjinal olasılıkları $P(1)=P(2)=1/2$ düzeyinde sabit tutarak sinyalizasyon yasağını korur. Küresel saat--sistem ($C$--$S$) uzayında ise Wheeler--DeWitt kısıtı ($\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle = 0$) gereği dışsal bir zaman parametresi yoktur; geçmiş, şimdi ve gelecek ayrımı yalnızca saat alt-sistemine ($|t_n\rangle_C$) koşullandırma ve $\Delta S_{\mathrm{kay\i t}} \gg k_B$ termodinamik sabitlemesi altında gözlemci için ortaya çıkar. Kuantum silgi ve zaman-aşırı dolanıklık deneyleri, tamamlanmış bir gözlemin geri alınması değil, kalıcı kayıt oluşmadan önce zaman-simetrik korelasyonların koşullu alt kümelere ayrılması olarak yorumlanır.
+
+\medskip
+\noindent\textbf{Anahtar sözcükler:} çift yarık deneyi; kuantum ölçümü; Kraus operatörleri; fototransdüksiyon; Page--Wootters mekanizması; zaman-simetrik kuantum mekaniği; kuantum silgi; eşevresizlik; sinyalizasyon yasağı
+\end{abstract}
+
+\section{Giriş ve Problemin Tanımı}
+İki yollu ideal bir interferometrede kuantum sistemi, iki yol durumunun koherent süperpozisyonu ile betimlenir:
+\begin{equation}
+|\psi\rangle = \frac{1}{\sqrt{2}}\left(|1\rangle + e^{i\varphi}|2\rangle\right).
+\end{equation}
+Perde üzerindeki olasılık yoğunluğu,
+\begin{equation}
+P(x) \propto |\psi_1(x)|^2 + |\psi_2(x)|^2 + 2\,\mathrm{Re}\!\left[\psi_1^*(x)\psi_2(x)\right]
+\end{equation}
+biçimindedir. Tek tek elektronların gönderildiği deneylerde her olay yerelleşmiş noktasal bir tespit olarak kaydedilmesine rağmen, binlerce olayın birikimi tek parçacık olasılık genliklerinin öz-girişiminden kaynaklanan saçak desenini oluşturur (Tonomura ve ark., 1989).
+
+Hangi yoldan geçildiğine duyarlı bir dedektör (veya çevre serbestlik derecesi) sisteme bağlandığında bileşik durum
+\begin{equation}
+|\Psi\rangle = \frac{1}{\sqrt{2}}\left(|1\rangle|D_1\rangle|E_1\rangle + e^{i\varphi}|2\rangle|D_2\rangle|E_2\rangle\right)
+\end{equation}
+hâlini alır. Dedektör ($D$) ve çevre ($E$) üzerinden kısmi iz alındığında indirgenmiş yoğunluk matrisinin köşegen dışı koherans terimi
+\begin{equation}
+\rho_{12} \longrightarrow \rho_{12}\,\langle D_2|D_1\rangle\,\langle E_2|E_1\rangle
+\end{equation}
+şeklinde sönümlenir. Bu ödünleşim Englert eşitsizliği ile nicelleştirilir (Englert, 1996; Zurek, 2003):
+\begin{equation}
+\mathcal{D}^2 + V^2 \le 1,
+\end{equation}
+burada $\mathcal{D}$ yol ayırt edilebilirliğini, $V$ ise girişim görünürlüğünü gösterir. Standart formalizm bu sonucu nicel olarak doğru verir; tartışmalı olan, ölçümün sistemde, gözlemcide ve zaman içinde neyi temsil ettiğidir.
+
+\section{Kavramsal Çerçeve ve Disiplinli Tanımlar}
+Hakem literatüründeki anlam kaymalarını önlemek amacıyla temel terimler aşağıdaki fiziksel anlamlarıyla sabitlenmiştir:
+
+\begin{definition}[Fiziksel Alma--Verme Bağlantısı]
+Gözlemci ile sistem arasında enerji ($E = h\nu$), momentum ($p = h/\lambda$) ve durum korelasyonu aktaran yerel fiziksel etkileşimdir. Kontrol edilebilir bir mesajın ışık hızını aşarak veya geçmişe doğru iletilmesi (no-signaling ihlali) anlamında kullanılmaz.
+\end{definition}
+
+\begin{definition}[Fiziksel Gözlemci ve Tamamlanmış Gözlem]
+Gözlemci, bilinçli bir özne olmak zorunda değildir; ayırt edilebilir bilgiyi çevresel kopya fazlalığı ve $\Delta S_{\mathrm{kay\i t}} \gg k_B$ termodinamik entropi üretimiyle kararlı makroskopik kayda dönüştüren herhangi bir fiziksel sistemdir (insan gözü veya metal bir dedektör bloğu dâhil). Bilgi kalıcı kayda dönüşmeden eşlenik bir tabana projeksiyonla silinmişse gözlem tamamlanmamış sayılır (Frauchiger \& Renner, 2018; Bong ve ark., 2020).
+\end{definition}
+
+\begin{definition}[Zaman-Simetrik Sınır Koşulları]
+Makroskopik nesnelerin geçmişe taşınması değil; ölçüm ve dolanıklık sınır koşullarının hem ön-seçim ($|\Psi_i\rangle$) hem son-seçim ($\langle\Phi_f|$) cinsinden zaman-simetrik tanımlanabilmesidir (Aharonov ve ark., 1964).
+\end{definition}
+
+\section{Göz Bir Dedektördür: Alma--Verme İşleminin İspatı}
+\begin{proposition}[Etkileşimsiz Bilgi Edinilemez]
+Sistem ($S$) ve gözlemci ($O$) ayrık $\hat{H} = \hat{H}_S \otimes \hat{I}_O + \hat{I}_S \otimes \hat{H}_O$ altında evrilirse toplam üniter operatör $\hat{U}(t) = \hat{U}_S(t) \otimes \hat{U}_O(t)$ biçiminde çarpanlara ayrılır. Bu durumda $|O_1\rangle = |O_2\rangle$ olduğundan $|\langle O_2|O_1\rangle| = 1$ ve Denklem~(5) gereği $\mathcal{D} = 0$ elde edilir.
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{Tek bir $\lambda = 500.0\text{ nm}$ görünür ışık fotonunun ($\nu = 5.9958\times 10^{14}\text{ Hz}$, $E = 2.480\text{ eV}$, $p = 1.3252\times 10^{-27}\text{ kg}\cdot\text{m/s}$) etkileşim taraflarındaki nicel etkisi.}
+\label{tab:exchange}
+\small
+\begin{tabular}{@{}lp{4.4cm}@{}}
+\toprule
+\textbf{Fiziksel Sistem} & \textbf{Alma--Verme Tepkisi} \\
+\midrule
+Serbest elektron ($m_e$) & Momentum aktarımı $\Delta v = p/m_e = 1454.78\text{ m/s}$ geri tepme hızı üretir. \\
+İnsan retinası ($310\text{ K}$) & 11-\textit{cis} retinal $\to$ all-\textit{trans} retinal izomerleşmesi; $E/(k_B T) = 92.82$ ve Landauer sınırının $133.92$ katı enerjiyle nöral sinyal. \\
+Elektronik SPAD/CCD & Yarıiletken elektron--delik çifti uyarımı ve çığ yükseltmesi ile makroskopik voltaj darbesi. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tablo~\ref{tab:exchange}'de özetlendiği üzere, insan gözündeki rodopsin fototransdüksiyonu (Stryer, 1991) ile elektronik tek-foton dedektörü aynı fiziksel zinciri paylaşır: her ikisi de sistemden taşınan enerji ve momentumu alıp makroskopik, termodinamik olarak kilitlenmiş bir elektronik/biyokimyasal kayda dönüştürür.
+
+\section{Biçimselleştirilmiş Model: Kraus Tetiklenme ve Zamansız Dolanıklık}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt},
+  arr/.style={-{Stealth[length=4pt]}, semithick}
+]
+  \node[box] (src) {Kaynak\\$|\psi\rangle$};
+  \node[box, right=0.55cm of src] (slit) {Çift Yarık\\$|1\rangle, |2\rangle$};
+  \node[box, right=0.65cm of slit] (kraus) {Kraus Tetiklenme\\$\mathcal{T}_\gamma(\rho_S)$};
+  \node[box, right=0.65cm of kraus] (obs) {Makroskopik Kayıt\\$\Delta S_{\mathrm{kay\i t}} \gg k_B$};
+  \node[box, below=0.55cm of kraus] (pw) {Küresel Dolanıklık ($\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle = 0$)\\Saat koşulu: $|t_n\rangle_C \to$ Gözlemci Zamanı};
+
+  \draw[arr] (src) -- (slit);
+  \draw[arr] (slit) -- node[above, font=\tiny]{$E=h\nu$} (kraus);
+  \draw[arr] (kraus) -- node[above, font=\tiny]{$\gamma \to 0$} (obs);
+  \draw[arr, dashed] (pw) -- (kraus);
+  \draw[arr, dashed] (pw.east) -| (obs.south);
+\end{tikzpicture}
+\caption{Önerilen modelin şematik yapısı: Alma--verme etkileşimi Kraus tetiklenme kanalı $\mathcal{T}_\gamma$ ile modellenirken, saat--sistem dolanıklığı gözlemciye özgü zaman okunu ve makroskopik sabitlemeyi açıklar.}
+\label{fig:model}
+\end{figure}
+
+\subsection{Tetiklenme Kraus Operatörleri}
+Dedektör örtüşmesi $\gamma = \langle D_2|D_1\rangle \in [0, 1]$ için ortonormal dedektör tabanında $|D_1\rangle = |e_1\rangle$ ve $|D_2\rangle = \gamma|e_1\rangle + \sqrt{1-\gamma^2}|e_2\rangle$ açılımı yapıldığında sistem üzerindeki tetiklenme Kraus operatörleri şu biçimi alır:
+\begin{equation}
+\hat{M}_1(\gamma) = \begin{pmatrix} 1 & 0 \\ 0 & \gamma \end{pmatrix}, \qquad
+\hat{M}_2(\gamma) = \begin{pmatrix} 0 & 0 \\ 0 & \sqrt{1 - \gamma^2} \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Tamlık ve Yerel Olasılık Değişmezliği]
+Denklem~(6)'daki operatörler her $\gamma \in [0, 1]$ için $\hat{M}_1^\dagger\hat{M}_1 + \hat{M}_2^\dagger\hat{M}_2 = \hat{I}$ tamlık koşulunu özdeş olarak sağlar. Başlangıç saf durumu $\rho_S = \frac{1}{2}\begin{pmatrix}1 & 1\\ 1 & 1\end{pmatrix}$ için kanal çıktısı
+\begin{equation}
+\rho_S' = \mathcal{T}_\gamma(\rho_S) = \sum_{k=1}^2 \hat{M}_k \rho_S \hat{M}_k^\dagger = \frac{1}{2}\begin{pmatrix} 1 & \gamma \\ \gamma & 1 \end{pmatrix}
+\end{equation}
+olup girişim görünürlüğünü $V = \gamma$, yol ayırt edilebilirliğini $\mathcal{D} = \sqrt{1 - \gamma^2}$ ve saflığı $\mathrm{Tr}(\rho_S'^2) = \frac{1}{2}(1 + \gamma^2)$ yaparken yerel yol olasılıklarını $P(1) = P(2) = \frac{1}{2}$ değerinde değişmez bırakır.
+\end{theorem}
+
+\subsection{Dolanıklıkta Zamansızlık ve Gözlemci Zamanı}
+Sistem ($S$) ve saat/gözlemci ($C$) birlikte kapalı bir kuantum evreni oluşturduğunda küresel durum Wheeler--DeWitt kısıtını sağlar (Page \& Wootters, 1983):
+\begin{equation}
+\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle = \left(\hat{H}_C \otimes \hat{I}_S + \hat{I}_C \otimes \hat{H}_S\right)|\Psi\rangle\rangle = 0.
+\end{equation}
+
+\begin{proposition}[Gözlemciye Özgü Zaman Evrimi]
+Küresel dolanık durum $|\Psi\rangle\rangle = \frac{1}{\sqrt{N}}\sum_{n=0}^{N-1}|t_n\rangle_C \otimes |\psi_S(t_n)\rangle_S$ dışsal zamandan bağımsızdır; saatten bağımsız kısmi iz $\rho_S = \mathrm{Tr}_C(|\Psi\rangle\rangle\langle\langle\Psi|)$ durağan bir karışım verir. Buna karşılık gözlemcinin $|t_n\rangle_C$ saat okumasına koşullandırma yapıldığında
+\begin{equation}
+|\psi_S(t_n)\rangle_S = \frac{\langle t_n|_C \Psi\rangle\rangle}{\sqrt{P(t_n)}} = e^{-i\hat{H}_S t_n/\hbar}|\psi_S(0)\rangle_S
+\end{equation}
+zaman evrimi gözlemci perspektifinde ortaya çıkar.
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{Modelin iki düzeyi arasındaki ayrım.}
+\label{tab:levels}
+\small
+\begin{tabular}{@{}lp{2.5cm}p{2.7cm}@{}}
+\toprule
+\textbf{Özellik} & \textbf{Dolanıklık Düzeyi} & \textbf{Gözlemci Düzeyi} \\
+\midrule
+Zaman yapısı & $\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle = 0$ (zamansız) & Saat $|t_n\rangle_C$ + entropi oku \\
+Sınır koşulu & Ön ve son seçim simetrik (TSVF) & Geçmiş $\to$ gelecek tek yönlü \\
+Geri alınamazlık & Üniter; alt kümelerde silinebilir & $\Delta S_{\mathrm{kay\i t}} \gg k_B$ ile kilitli \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Kuantum Silgi ve Zaman-Aşırı Dolanıklık}
+Kuantum silgi deneylerinde (Scully \& Drühl, 1982; Kim ve ark., 2000) $D_0$ ekranındaki toplam dağılımda girişim asla görülmez; $R_{01}$ ve $R_{02}$ alt kümelerindeki $\pi$ faz farklı saçaklar toplandığında birbirini götürür. Benzer şekilde Megidish ve ark.\ (2013), aynı anda hiç var olmamış fotonlar arasında CHSH parametresi $S = 2\sqrt{2} \approx 2.8284 > 2$ olan zaman-aşırı dolanıklık ölçmüştür. Önerilen modelde bu sonuçlar geçmişin değiştirilmesi değil, kalıcı kayıt oluşmadan önce zaman-simetrik korelasyonların koşullu alt kümelere ayrılmasıdır.
+
+\section{Sinyalizasyon Yasağı ve Görelilikle Uyum}
+Teorem~1 gereği $\rho_S'$ köşegen elemanları $\gamma$'dan bağımsızdır. Zaman-aşırı Bell değiştokuşunda da erken fotonun yerel marjinal olasılıkları $P(0)=P(1)=0.50$ sabit kalarak gelecekteki ölçüm seçiminden etkilenmez (Price, 2012). Dolayısıyla model özel görelilikle ve sinyalizasyon yasağıyla tam uyumludur.
+
+\section{Sınanabilirlik ve Deneysel Sınır}
+Modelin standart kuantum mekaniğiyle tamamen eşdeğer bir yorum olmaktan çıkıp özgün bir öngörü üretebilmesi için boyutsuz termodinamik sabitleme oranı $\kappa \equiv \min\!\left(1,\; \Delta S_{\mathrm{kay\i t}}/\Delta S_{\mathrm{e\c{s}ik}}\right) \in [0, 1]$ tanımlanabilir. Fenomenolojik görünürlük bağıntısı
+\begin{equation}
+V_{\text{öngörü}} = \gamma\,e^{-\alpha\kappa}, \qquad \alpha \ge 0
+\end{equation}
+biçiminde yazıldığında, $\alpha = 0$ standart kuantum mekaniğini geri verirken $\alpha > 0$ durumu tamamlanmış/tamamlanmamış kayıt geçişinde $\mathcal{D}^2 + V^2 < 1$ yönünde ölçülebilir bir sapma öngörür ve zayıf ölçüm interferometrisiyle test edilebilir.
+
+\section{Sonuç}
+Çift yarık deneyinde gözlem pasif bir bakış değil; enerji, momentum ve elektronik durum alışverişine dayanan fiziksel bir alma--verme ve tetiklenme sürecidir. Kraus tetiklenme operatörleri bu etkileşimin koherans kaybını ve sinyalizasyon yasağını koruduğunu gösterirken, Page--Wootters çerçevesi dolanıklık içindeki zamansız bütünlük ile gözlemcinin termodinamik zaman okunu tutarlı biçimde ayırmaktadır.
+
+\begin{thebibliography}{99}
+\bibitem{ABL1964} Aharonov, Y., Bergmann, P. G., \& Lebowitz, J. L. (1964). Time symmetry in the quantum process of measurement. \textit{Phys. Rev.}, 134(6B), B1410--B1416.
+\bibitem{Bong2020} Bong, K.-W. et al. (2020). A strong no-go theorem on the Wigner's friend paradox. \textit{Nat. Phys.}, 16, 1199--1205.
+\bibitem{Cramer1986} Cramer, J. G. (1986). The transactional interpretation of quantum mechanics. \textit{Rev. Mod. Phys.}, 58(3), 647--688.
+\bibitem{Englert1996} Englert, B.-G. (1996). Fringe visibility and which-way information: An inequality. \textit{Phys. Rev. Lett.}, 77(11), 2154--2157.
+\bibitem{FR2018} Frauchiger, D., \& Renner, R. (2018). Quantum theory cannot consistently describe the use of itself. \textit{Nat. Commun.}, 9, 3711.
+\bibitem{Kim2000} Kim, Y.-H. et al. (2000). A delayed choice quantum eraser. \textit{Phys. Rev. Lett.}, 84(1), 1--5.
+\bibitem{Megidish2013} Megidish, E. et al. (2013). Entanglement swapping between photons that have never coexisted. \textit{Phys. Rev. Lett.}, 110(21), 210403.
+\bibitem{PW1983} Page, D. N., \& Wootters, W. K. (1983). Evolution without evolution: Dynamics described by stationary observables. \textit{Phys. Rev. D}, 27(12), 2885--2892.
+\bibitem{Price2012} Price, H. (2012). Does time-symmetry imply retrocausality? \textit{Stud. Hist. Philos. Mod. Phys.}, 43(2), 75--83.
+\bibitem{Scully1982} Scully, M. O., \& Drühl, K. (1982). Quantum eraser: A proposed photon correlation experiment concerning observation and ``delayed choice'' in quantum mechanics. \textit{Phys. Rev. A}, 25(4), 2208--2213.
+\bibitem{Stryer1991} Stryer, L. (1991). Visual excitation and recovery. \textit{J. Biol. Chem.}, 266(17), 10711--10714.
+\bibitem{Tonomura1989} Tonomura, A. et al. (1989). Demonstration of single-electron buildup of an interference pattern. \textit{Am. J. Phys.}, 57(2), 117--120.
+\bibitem{Wheeler1978} Wheeler, J. A. (1978). The ``past'' and the ``delayed-choice'' double-slit experiment. In \textit{Mathematical Foundations of Quantum Theory} (pp. 9--48). Academic Press.
+\bibitem{Zurek2003} Zurek, W. H. (2003). Decoherence, einselection, and the quantum origins of the classical. \textit{Rev. Mod. Phys.}, 75(3), 715--775.
+\end{thebibliography}
+
+\end{document}

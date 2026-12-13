@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use or reference The Kılıç Triggering Principle, please cite this work using the Zenodo DOI below."
+title: "The Kılıç Triggering Principle: Physical Exchange, Timeless Entanglement, and Wave-to-Particle Stabilization in the Double-Slit Experiment"
+authors:
+  - family-names: "Kılıç"
+    given-names: "Özgür"
+    affiliation: "Industrial Engineer"
+date-released: "2026-12-13"
+doi: "10.5281/zenodo.25166538"
+url: "https://zenodo.org/records/25166538"
+keywords:
+  - The Kılıç Triggering Principle
+  - double-slit experiment
+  - quantum measurement
+  - Kraus operators
+  - phototransduction
+  - Page-Wootters mechanism
+  - time-symmetric quantum mechanics
+  - quantum eraser
+  - decoherence
+  - no-signaling
+license: "CC-BY-4.0"
+type: article

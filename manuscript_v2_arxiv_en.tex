@@ -1,0 +1,167 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=1.7cm}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+
+\title{\textbf{The Kılıç Triggering Principle:\\Physical Exchange, Timeless Entanglement, and Wave-to-Particle Stabilization in the Double-Slit Experiment}}
+\author{Özgür Kılıç \\ \small Industrial Engineer}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a formal framework for observation in the double-slit experiment uniting physical carrier exchange, visual phototransduction biophysics, a Kraus triggering channel, and the Page--Wootters timeless mechanism. Observation is modeled not as passive acquisition of information, but as a local physical exchange of energy ($E = h\nu$), momentum ($p = h/\lambda$), and electronic state transitions. A single $\lambda = 500.0\text{ nm}$ photon ($2.480\text{ eV}$) imparts a $1454.78\text{ m/s}$ recoil to a free electron and drives 11-\textit{cis} retinal isomerization in human rod photoreceptors at $92.82\,k_B T$ ($T = 310\text{ K}$) and $133.92\times$ the Landauer $1$-bit erasure bound ($18.52\text{ meV}$), demonstrating no principled distinction between the human eye and an electronic detector. We formulate this interaction via trace-preserving Kraus triggering operators $\hat{M}_1(\gamma), \hat{M}_2(\gamma)$ that suppress coherence proportionally to the detector overlap $\gamma = \langle D_2|D_1\rangle$ while leaving marginal path probabilities $P(1)=P(2)=1/2$ strictly invariant, preserving no-signaling. At the global entangled level, the Wheeler--DeWitt constraint $\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle = 0$ removes external time; past, present, and future emerge exclusively under conditioning on an internal clock/observer subsystem $|t_n\rangle_C$ coupled with thermodynamic record stabilization ($\Delta S_{\mathrm{record}} \gg k_B$). Quantum eraser and entanglement-swapping-across-time experiments are thus interpreted not as retrocausal alteration of completed records, but as conditional sorting of time-symmetric correlations prior to irreversible macroscopic stabilization.
+
+\medskip
+\noindent\textbf{Keywords:} double-slit experiment; quantum measurement; Kraus operators; phototransduction; Page--Wootters mechanism; time-symmetric quantum mechanics; quantum eraser; decoherence; no-signaling
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+In an ideal two-path interferometer, a quantum system is described by the coherent superposition
+\begin{equation}
+|\psi\rangle = \frac{1}{\sqrt{2}}\left(|1\rangle + e^{i\varphi}|2\rangle\right),
+\end{equation}
+yielding screen detection probability
+\begin{equation}
+P(x) \propto |\psi_1(x)|^2 + |\psi_2(x)|^2 + 2\,\mathrm{Re}\!\left[\psi_1^*(x)\psi_2(x)\right].
+\end{equation}
+Single-electron accumulation experiments confirm that interference arises from single-particle probability amplitudes rather than inter-particle collisions (Tonomura et al., 1989). Coupling a which-path detector $D$ and environment $E$ gives
+\begin{equation}
+|\Psi\rangle = \frac{1}{\sqrt{2}}\left(|1\rangle|D_1\rangle|E_1\rangle + e^{i\varphi}|2\rangle|D_2\rangle|E_2\rangle\right),
+\end{equation}
+and tracing out $D$ and $E$ damps the off-diagonal coherence term as
+\begin{equation}
+\rho_{12} \longrightarrow \rho_{12}\,\langle D_2|D_1\rangle\,\langle E_2|E_1\rangle,
+\end{equation}
+governed by Englert's complementarity bound $\mathcal{D}^2 + V^2 \le 1$ (Englert, 1996; Zurek, 2003).
+
+\section{Rigorous Conceptual Definitions}
+\begin{definition}[Physical Carrier Exchange]
+A local interaction coupling transferring energy ($E = h\nu$), momentum ($p = h/\lambda$), and correlation between system and detector. It does not denote controllable superluminal or backward-in-time signaling.
+\end{definition}
+
+\begin{definition}[Physical Observer and Completed Observation]
+An observer is any physical system—biological (human eye) or artificial (e.g., a metallic detector block)—that converts distinguishable which-path information into a thermodynamically stabilized macroscopic record ($\Delta S_{\mathrm{record}} \gg k_B$) with environmental redundancy. If path information is erased prior to irreversible stabilization, observation remains incomplete (Frauchiger \& Renner, 2018; Bong et al., 2020).
+\end{definition}
+
+\begin{definition}[Time-Symmetric Boundary Conditions]
+Formulation of quantum boundary constraints symmetrically across pre-selection $|\Psi_i\rangle$ and post-selection $\langle\Phi_f|$ (Aharonov et al., 1964), without macroscopic objects traveling backward in time.
+\end{definition}
+
+\section{The Eye as a Detector: Proof of Physical Exchange}
+\begin{proposition}[No Which-Path Information Without Interaction]
+If system $S$ and observer $O$ evolve under a non-interacting Hamiltonian $\hat{H} = \hat{H}_S\otimes\hat{I}_O + \hat{I}_S\otimes\hat{H}_O$, then $\hat{U}(t) = \hat{U}_S(t)\otimes\hat{U}_O(t)$, keeping $|O_1\rangle = |O_2\rangle$, $|\langle O_2|O_1\rangle| = 1$, and hence $\mathcal{D} = 0$.
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{Quantitative physical exchange for a single $\lambda = 500.0\text{ nm}$ photon ($\nu = 5.9958\times 10^{14}\text{ Hz}$, $E = 2.480\text{ eV}$, $p = 1.3252\times 10^{-27}\text{ kg}\cdot\text{m/s}$).}
+\label{tab:exchange_en}
+\small
+\begin{tabular}{@{}lp{4.4cm}@{}}
+\toprule
+\textbf{Physical System} & \textbf{Exchange Response} \\
+\midrule
+Free electron ($m_e$) & Recoil velocity $\Delta v = p/m_e = 1454.78\text{ m/s}$ alters momentum. \\
+Human retina ($310\text{ K}$) & 11-\textit{cis} $\to$ all-\textit{trans} retinal isomerization at $92.82\,k_B T$ ($133.92\times$ Landauer bound $18.52\text{ meV}$), driving neural amplification. \\
+Electronic SPAD/CCD & Semiconductor electron--hole pair excitation and macroscopic voltage pulse. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Visual perception shares the same physical foundation as electronic detection (Stryer, 1991): photon absorption triggers microscopic electronic reconfiguration followed by irreversible macroscopic amplification (Table~\ref{tab:exchange_en}).
+
+\section{Formal Model: Kraus Triggering and Timeless Entanglement}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt},
+  arr/.style={-{Stealth[length=4pt]}, semithick}
+]
+  \node[box] (src) {Source\\$|\psi\rangle$};
+  \node[box, right=0.55cm of src] (slit) {Double Slit\\$|1\rangle, |2\rangle$};
+  \node[box, right=0.65cm of slit] (kraus) {Kraus Trigger\\$\mathcal{T}_\gamma(\rho_S)$};
+  \node[box, right=0.65cm of kraus] (obs) {Macro Record\\$\Delta S_{\mathrm{record}} \gg k_B$};
+  \node[box, below=0.55cm of kraus] (pw) {Global Entanglement ($\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle = 0$)\\Clock conditioning: $|t_n\rangle_C \to$ Observer Time};
+
+  \draw[arr] (src) -- (slit);
+  \draw[arr] (slit) -- node[above, font=\tiny]{$E=h\nu$} (kraus);
+  \draw[arr] (kraus) -- node[above, font=\tiny]{$\gamma \to 0$} (obs);
+  \draw[arr, dashed] (pw) -- (kraus);
+  \draw[arr, dashed] (pw.east) -| (obs.south);
+\end{tikzpicture}
+\caption{Model architecture linking carrier exchange, Kraus triggering $\mathcal{T}_\gamma$, Page--Wootters timelessness, and thermodynamic record stabilization.}
+\label{fig:model_en}
+\end{figure}
+
+\subsection{Kraus Triggering Operators}
+Expanding $|D_1\rangle = |e_1\rangle$ and $|D_2\rangle = \gamma|e_1\rangle + \sqrt{1-\gamma^2}|e_2\rangle$ ($\gamma = \langle D_2|D_1\rangle \in [0, 1]$) in an orthonormal detector basis yields the triggering Kraus operators:
+\begin{equation}
+\hat{M}_1(\gamma) = \begin{pmatrix} 1 & 0 \\ 0 & \gamma \end{pmatrix}, \qquad
+\hat{M}_2(\gamma) = \begin{pmatrix} 0 & 0 \\ 0 & \sqrt{1 - \gamma^2} \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Completeness and No-Signaling Marginal Invariance]
+For all $\gamma \in [0, 1]$, $\hat{M}_1^\dagger\hat{M}_1 + \hat{M}_2^\dagger\hat{M}_2 = \hat{I}$. Acting on $\rho_S = \frac{1}{2}\begin{pmatrix}1 & 1\\ 1 & 1\end{pmatrix}$ gives
+\begin{equation}
+\rho_S' = \mathcal{T}_\gamma(\rho_S) = \sum_{k=1}^2 \hat{M}_k \rho_S \hat{M}_k^\dagger = \frac{1}{2}\begin{pmatrix} 1 & \gamma \\ \gamma & 1 \end{pmatrix},
+\end{equation}
+yielding visibility $V = \gamma$, distinguishability $\mathcal{D} = \sqrt{1 - \gamma^2}$, and purity $\mathrm{Tr}(\rho_S'^2) = \frac{1}{2}(1 + \gamma^2)$, while keeping marginal path probabilities $P(1) = P(2) = \frac{1}{2}$ invariant.
+\end{theorem}
+
+\subsection{Timelessness in Entanglement and Observer-Relative Time}
+For a closed system--clock ($S$--$C$) universe satisfying the Wheeler--DeWitt constraint (Page \& Wootters, 1983),
+\begin{equation}
+\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle = \left(\hat{H}_C \otimes \hat{I}_S + \hat{I}_C \otimes \hat{H}_S\right)|\Psi\rangle\rangle = 0.
+\end{equation}
+
+\begin{proposition}[Emergence of Observer Time]
+The global entangled state $|\Psi\rangle\rangle = \frac{1}{\sqrt{N}}\sum_{n=0}^{N-1}|t_n\rangle_C \otimes |\psi_S(t_n)\rangle_S$ is externally timeless; its unconditioned partial trace $\rho_S = \mathrm{Tr}_C(|\Psi\rangle\rangle\langle\langle\Psi|)$ is stationary. Conditioning on clock state $|t_n\rangle_C$ recovers unitary evolution:
+\begin{equation}
+|\psi_S(t_n)\rangle_S = \frac{\langle t_n|_C \Psi\rangle\rangle}{\sqrt{P(t_n)}} = e^{-i\hat{H}_S t_n/\hbar}|\psi_S(0)\rangle_S.
+\end{equation}
+\end{proposition}
+
+\section{Quantum Eraser and Entanglement Across Time}
+In delayed-choice quantum erasers (Scully \& Drühl, 1982; Kim et al., 2000), the total unconditional distribution on $D_0$ never shows fringes; complementary $\pi$-shifted fringes appear only in conditional subsets $R_{01}, R_{02}$. Similarly, entanglement swapping between photons that never coexisted achieves $S = 2\sqrt{2} \approx 2.8284 > 2$ (Megidish et al., 2013) while early marginal probabilities remain $P(0)=P(1)=0.50$, preserving relativistic causality (Price, 2012).
+
+\section{Falsifiability and Experimental Program}
+Defining the dimensionless thermodynamic stabilization ratio $\kappa \equiv \min(1, \Delta S_{\mathrm{record}}/\Delta S_{\mathrm{th}}) \in [0, 1]$, any potential departure from standard decoherence can be parameterized phenomenologically as
+\begin{equation}
+V_{\mathrm{pred}} = \gamma\,e^{-\alpha\kappa}, \qquad \alpha \ge 0,
+\end{equation}
+where $\alpha = 0$ reproduces standard quantum mechanics and $\alpha > 0$ predicts a testable $\mathcal{D}^2 + V^2 < 1$ deficit during partial record stabilization in weak-measurement interferometry.
+
+\section{Conclusion}
+Observation in the double-slit experiment is a physical exchange and triggering process rather than passive watching. Kraus triggering operators capture coherence suppression while preserving no-signaling, and the Page--Wootters mechanism separates timeless global entanglement from the observer's thermodynamically stabilized arrow of time.
+
+\begin{thebibliography}{99}
+\bibitem{ABL1964} Aharonov, Y., Bergmann, P. G., \& Lebowitz, J. L. (1964). Time symmetry in the quantum process of measurement. \textit{Phys. Rev.}, 134(6B), B1410--B1416.
+\bibitem{Bong2020} Bong, K.-W. et al. (2020). A strong no-go theorem on the Wigner's friend paradox. \textit{Nat. Phys.}, 16, 1199--1205.
+\bibitem{Cramer1986} Cramer, J. G. (1986). The transactional interpretation of quantum mechanics. \textit{Rev. Mod. Phys.}, 58(3), 647--688.
+\bibitem{Englert1996} Englert, B.-G. (1996). Fringe visibility and which-way information: An inequality. \textit{Phys. Rev. Lett.}, 77(11), 2154--2157.
+\bibitem{FR2018} Frauchiger, D., \& Renner, R. (2018). Quantum theory cannot consistently describe the use of itself. \textit{Nat. Commun.}, 9, 3711.
+\bibitem{Kim2000} Kim, Y.-H. et al. (2000). A delayed choice quantum eraser. \textit{Phys. Rev. Lett.}, 84(1), 1--5.
+\bibitem{Megidish2013} Megidish, E. et al. (2013). Entanglement swapping between photons that have never coexisted. \textit{Phys. Rev. Lett.}, 110(21), 210403.
+\bibitem{PW1983} Page, D. N., \& Wootters, W. K. (1983). Evolution without evolution: Dynamics described by stationary observables. \textit{Phys. Rev. D}, 27(12), 2885--2892.
+\bibitem{Price2012} Price, H. (2012). Does time-symmetry imply retrocausality? \textit{Stud. Hist. Philos. Mod. Phys.}, 43(2), 75--83.
+\bibitem{Scully1982} Scully, M. O., \& Drühl, K. (1982). Quantum eraser: A proposed photon correlation experiment concerning observation and ``delayed choice'' in quantum mechanics. \textit{Phys. Rev. A}, 25(4), 2208--2213.
+\bibitem{Stryer1991} Stryer, L. (1991). Visual excitation and recovery. \textit{J. Biol. Chem.}, 266(17), 10711--10714.
+\bibitem{Tonomura1989} Tonomura, A. et al. (1989). Demonstration of single-electron buildup of an interference pattern. \textit{Am. J. Phys.}, 57(2), 117--120.
+\bibitem{Wheeler1978} Wheeler, J. A. (1978). The ``past'' and the ``delayed-choice'' double-slit experiment. In \textit{Mathematical Foundations of Quantum Theory} (pp. 9--48). Academic Press.
+\bibitem{Zurek2003} Zurek, W. H. (2003). Decoherence, einselection, and the quantum origins of the classical. \textit{Rev. Mod. Phys.}, 75(3), 715--775.
+\end{thebibliography}
+
+\end{document}
